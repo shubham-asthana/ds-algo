@@ -1,10 +1,10 @@
 package com.programming.dsalgo.patterns.binarytree;
 
+import java.util.AbstractMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Stack;
-
-import javafx.util.Pair;
 
 public class MaxDepthBinaryTee {
 
@@ -40,19 +40,19 @@ public class MaxDepthBinaryTee {
 
     // Iterative DFS
     public int maxDepth3(TreeNode root) {
-        Stack<Pair<TreeNode, Integer>> stack = new Stack<>();
-        stack.push(new Pair<>(root, 1));
+        Stack<Map.Entry<TreeNode, Integer>> stack = new Stack<>();
+        stack.push(new AbstractMap.SimpleEntry<>(root, 1));
         int res = 0;
 
         while (!stack.isEmpty()) {
-            Pair<TreeNode, Integer> curr = stack.pop();
+            Map.Entry<TreeNode, Integer> curr = stack.pop();
             TreeNode node = curr.getKey();
             int depth = curr.getValue();
 
             if (node != null) {
                 res = Math.max(res, depth);
-                stack.push(new Pair<>(node.left, depth + 1));
-                stack.push(new Pair<>(node.right, depth + 1));
+                stack.push(new AbstractMap.SimpleEntry<>(node.left, depth + 1));
+                stack.push(new AbstractMap.SimpleEntry<>(node.right, depth + 1));
             }
         }
         return res;

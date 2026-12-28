@@ -2,7 +2,7 @@ package com.programming.java.multithreading.depcrecatedexample;
 
 public class DepcrecatedExample {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         SharedResource sharedResource = new SharedResource();
 
@@ -27,24 +27,9 @@ public class DepcrecatedExample {
         thread1.start();
         thread2.start();
 
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        System.out.println("Thread 1 is suspended");
-        thread1.suspend();
-
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        System.out.println("Thread 1 is resumed");
-        thread1.resume();
-
+        System.out.println("Main thread waiting for workers");
+        thread1.join();
+        thread2.join();
         System.out.println("Main thread is finished");
     }
 }
